@@ -1,0 +1,32 @@
+id = "confirm-close"
+name = "Confirm Close (pane/tab)"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "pane / tab を閉じる前に y/n 確認オーバーレイを挟む。tmux の prefix+x / kill-window の confirm-before 相当。キーに action `confirm-close.confirm-close-pane` / `confirm-close.confirm-close-tab` をバインドする。"
+platforms = ["linux", "macos"]
+
+# --- pane close 確認 ---
+# キーバインド(type = "plugin_action")から起動される。自身の TTY を持たないため、
+# 確認オーバーレイを開き、閉じる対象の pane id を env 経由で渡すだけ。
+[[actions]]
+id = "confirm-close-pane"
+title = "Close pane (with confirmation)"
+description = "y/n プロンプトを開き、確認できたらフォーカス中の pane を閉じる。"
+contexts = ["pane"]
+command = ["sh", "scripts/open-pane.sh"]
+
+# --- tab close 確認 ---
+[[actions]]
+id = "confirm-close-tab"
+title = "Close tab (with confirmation)"
+description = "y/n プロンプトを開き、確認できたらフォーカス中の tab を閉じる。"
+contexts = ["tab", "pane"]
+command = ["sh", "scripts/open-tab.sh"]
+
+# 実際に TTY を持つ pane。モーダルオーバーレイとして表示し、一度だけ問い合わせて終了する
+# (終了するとオーバーレイは自動的に閉じる)。pane/tab のどちらを閉じるかは env で受け取る。
+[[panes]]
+id = "confirm"
+title = "Close?"
+placement = "overlay"
+command = ["sh", "scripts/confirm.sh"]
