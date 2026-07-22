@@ -1,0 +1,34 @@
+id = "swap-pane"
+name = "Swap Pane"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "focus 中の pane を上下左右の隣の pane と入れ替える。tmux の swap-pane 相当。action `swap-pane.swap-left` / `swap-right` / `swap-up` / `swap-down` をキーにバインドする。"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "swap-left"
+title = "Swap pane left"
+description = "左隣の pane と入れ替える。"
+contexts = ["pane"]
+command = ["sh", "scripts/swap.sh", "left"]
+
+[[actions]]
+id = "swap-down"
+title = "Swap pane down"
+description = "下隣の pane と入れ替える。"
+contexts = ["pane"]
+command = ["sh", "scripts/swap.sh", "down"]
+
+[[actions]]
+id = "swap-up"
+title = "Swap pane up"
+description = "上隣の pane と入れ替える。"
+contexts = ["pane"]
+command = ["sh", "scripts/swap.sh", "up"]
+
+[[actions]]
+id = "swap-right"
+title = "Swap pane right"
+description = "右隣の pane と入れ替える。"
+contexts = ["pane"]
+command = ["sh", "scripts/swap.sh", "right"]

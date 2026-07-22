@@ -10,6 +10,7 @@
 |------|------|
 | [`confirm-close`](./confirm-close) | pane / tab を閉じる前に `y/n` 確認を挟む（tmux の `confirm-before` 相当） |
 | [`equalize-panes`](./equalize-panes) | 現在の tab の pane サイズを均等化（tmux の `select-layout even-vertical` / `even-horizontal` 相当）。要 `python3` |
+| [`swap-pane`](./swap-pane) | focus 中の pane を上下左右の隣と入れ替え（tmux の `swap-pane` 相当） |
 
 ## 動作要件
 
@@ -96,6 +97,34 @@ description = "Equalize pane widths"
 ```
 
 分割ツリーの各 split の比率を、配下の葉 pane 数に比例させて均等化します。単一列/単一行や素直なネストでは各 pane がほぼ等サイズになります（グリッド状の複雑な配置はベストエフォート）。
+
+### swap-pane
+
+方向ごとにアクションをバインドします（pane 移動が `prefix+ctrl+h/j/k/l` なら、入れ替えは `prefix+shift+h/j/k/l` が対になって覚えやすい）。
+
+```toml
+[[keys.command]]
+key = "prefix+shift+h"
+command = "swap-pane.swap-left"
+type = "plugin_action"
+
+[[keys.command]]
+key = "prefix+shift+j"
+command = "swap-pane.swap-down"
+type = "plugin_action"
+
+[[keys.command]]
+key = "prefix+shift+k"
+command = "swap-pane.swap-up"
+type = "plugin_action"
+
+[[keys.command]]
+key = "prefix+shift+l"
+command = "swap-pane.swap-right"
+type = "plugin_action"
+```
+
+focus 中の pane を、指定方向の隣の pane と入れ替えます。隣が無い方向では何もしません。
 
 ## プラグインの追加
 
