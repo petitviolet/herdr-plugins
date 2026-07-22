@@ -9,6 +9,7 @@
 | プラグイン | 説明 |
 |------|------|
 | [`confirm-close`](./confirm-close) | pane / tab を閉じる前に `y/n` 確認を挟む（tmux の `confirm-before` 相当） |
+| [`equalize-panes`](./equalize-panes) | 現在の tab の pane サイズを均等化（tmux の `select-layout even-vertical` / `even-horizontal` 相当）。要 `python3` |
 
 ## 動作要件
 
@@ -75,6 +76,26 @@ herdr server reload-config
 ```
 
 バインドしたキーを押すと `Close this pane? (y/n):` / `Close this tab? (y/n):` のオーバーレイが表示されます。`y` で確定、それ以外のキーまたは `Esc` でキャンセルします。
+
+### equalize-panes
+
+`python3` が必要です。キーにアクションをバインドします。
+
+```toml
+[[keys.command]]
+key = "prefix+h"
+command = "equalize-panes.equalize-heights"
+type = "plugin_action"
+description = "Equalize pane heights"
+
+[[keys.command]]
+key = "prefix+v"
+command = "equalize-panes.equalize-widths"
+type = "plugin_action"
+description = "Equalize pane widths"
+```
+
+分割ツリーの各 split の比率を、配下の葉 pane 数に比例させて均等化します。単一列/単一行や素直なネストでは各 pane がほぼ等サイズになります（グリッド状の複雑な配置はベストエフォート）。
 
 ## プラグインの追加
 

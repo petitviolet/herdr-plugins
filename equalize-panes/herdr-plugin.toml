@@ -1,0 +1,22 @@
+id = "equalize-panes"
+name = "Equalize Panes"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "現在の tab の pane サイズを均等化する。縦分割(高さ)と横分割(幅)をそれぞれ均等化。tmux の select-layout even-vertical / even-horizontal 相当。action `equalize-panes.equalize-heights` / `equalize-panes.equalize-widths` をキーにバインドする。"
+platforms = ["linux", "macos"]
+
+# 縦分割の均等化(高さを揃える)。tmux: even-vertical。
+[[actions]]
+id = "equalize-heights"
+title = "Equalize pane heights"
+description = "現在の tab の縦分割 pane の高さを均等にする。"
+contexts = ["pane", "tab"]
+command = ["python3", "scripts/equalize.py", "down"]
+
+# 横分割の均等化(幅を揃える)。tmux: even-horizontal。
+[[actions]]
+id = "equalize-widths"
+title = "Equalize pane widths"
+description = "現在の tab の横分割 pane の幅を均等にする。"
+contexts = ["pane", "tab"]
+command = ["python3", "scripts/equalize.py", "right"]
