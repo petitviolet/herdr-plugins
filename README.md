@@ -1,35 +1,54 @@
 # herdr-plugins
 
-petitviolet 専用の [herdr](https://herdr.dev) プラグイン集。プラグインごとにサブディレクトリを切り、各ディレクトリ直下に `herdr-plugin.toml` を置く。
+[herdr](https://herdr.dev)（ターミナルワークスペースマネージャ）向けのプラグイン集です。
+
+プラグインごとにサブディレクトリを切り、各ディレクトリ直下に `herdr-plugin.toml` マニフェストを置きます。
 
 ## プラグイン一覧
 
-| ディレクトリ | 説明 |
+| プラグイン | 説明 |
 |------|------|
-| [`confirm-close`](./confirm-close) | pane / tab を閉じる前に y/n 確認を挟む (tmux の `confirm-before` 相当) |
+| [`confirm-close`](./confirm-close) | pane / tab を閉じる前に `y/n` 確認を挟む（tmux の `confirm-before` 相当） |
 
-## ローカル開発 / インストール
+## 動作要件
 
-このリポジトリはローカルで `herdr plugin link` して使う。ネットワーク install は不要。
+- herdr `>= 0.7.0`
+- Linux または macOS
+
+## インストール
+
+各プラグインはサブディレクトリ単位で、このリポジトリから直接インストールできます。
 
 ```sh
-# プラグイン(サブディレクトリ)ごとに link する
-herdr plugin link ~/.ghq/github.com/petitviolet/herdr-plugins/confirm-close
+herdr plugin install petitviolet/herdr-plugins/confirm-close
+```
 
-# 確認
+ローカルで開発・利用する場合は、clone して link します。
+
+```sh
+git clone https://github.com/petitviolet/herdr-plugins.git
+herdr plugin link ./herdr-plugins/confirm-close
+```
+
+登録の確認:
+
+```sh
 herdr plugin list
 herdr plugin action list
 ```
 
-link を外す場合:
+削除:
 
 ```sh
-herdr plugin unlink confirm-close
+herdr plugin uninstall confirm-close   # install した場合
+herdr plugin unlink confirm-close      # link した場合
 ```
 
-## confirm-close の使い方
+## 使い方
 
-`~/.config/herdr/config.toml` で組込みの close を無効化し、プラグイン action にバインドする。
+### confirm-close
+
+`~/.config/herdr/config.toml` で組込みの close バインドを無効化し、プラグインの action にバインドします。
 
 ```toml
 [keys]
@@ -49,10 +68,22 @@ type = "plugin_action"
 description = "Close tab (with confirmation)"
 ```
 
-反映: `herdr server reload-config`。
+設定を反映:
 
-キーを押すと `Close this pane? (y/n):` / `Close this tab? (y/n):` のオーバーレイが表示され、`y` で確定、それ以外/Esc でキャンセルする。
+```sh
+herdr server reload-config
+```
+
+バインドしたキーを押すと `Close this pane? (y/n):` / `Close this tab? (y/n):` のオーバーレイが表示されます。`y` で確定、それ以外のキーまたは `Esc` でキャンセルします。
+
+## プラグインの追加
+
+1. `herdr-plugin.toml` マニフェストを持つサブディレクトリを作成する。
+2. エントリポイントのスクリプトを `scripts/` に置き、実行権限を付与する。
+3. `herdr plugin link ./<plugin-dir>` でローカル動作確認する。
+
+マニフェストのスキーマは [herdr のプラグインドキュメント](https://herdr.dev/docs/) を参照してください。
 
 ## License
 
-MIT License. See [LICENSE](./LICENSE).
+MIT License. 詳細は [LICENSE](./LICENSE) を参照してください。
