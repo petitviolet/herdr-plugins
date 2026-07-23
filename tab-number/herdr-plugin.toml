@@ -1,0 +1,23 @@
+id = "tab-number"
+name = "Tab Number Prefix"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "tab ラベルに位置番号を前置する(tmux の window index 風)。tab.created / tab.closed イベントで自動更新。手動アクション tab-number.renumber も提供。"
+platforms = ["linux", "macos"]
+
+# tab 作成/削除で自動的に番号を振り直す。
+[[events]]
+on = "tab.created"
+command = ["python3", "scripts/renumber.py"]
+
+[[events]]
+on = "tab.closed"
+command = ["python3", "scripts/renumber.py"]
+
+# 手動実行(並べ替え後など、イベントで拾えない場合のフォールバック用)。
+[[actions]]
+id = "renumber"
+title = "Renumber tabs"
+description = "現在の workspace の tab に位置番号を振り直す。"
+contexts = ["tab", "pane"]
+command = ["python3", "scripts/renumber.py"]

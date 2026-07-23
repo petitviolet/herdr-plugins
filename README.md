@@ -12,6 +12,7 @@
 | [`equalize-panes`](./equalize-panes) | 現在の tab の pane サイズを均等化（tmux の `select-layout even-vertical` / `even-horizontal` 相当）。要 `python3` |
 | [`swap-pane`](./swap-pane) | focus 中の pane を上下左右の隣と入れ替え（tmux の `swap-pane` 相当） |
 | [`focus-unzoom`](./focus-unzoom) | pane 移動時にズーム(prefix+z)を解除してから移動（tmux の zoom 中移動で自動解除される挙動に合わせる） |
+| [`tab-number`](./tab-number) | tab ラベルに位置番号を前置（tmux の window index 風）。`tab.created`/`tab.closed` イベントで自動更新。要 `python3` |
 
 ## 動作要件
 
@@ -147,6 +148,28 @@ type = "plugin_action"
 ```
 
 `herdr pane zoom --off`（ズーム中でなければ no-op）でズームを解除してから `herdr pane focus` で移動します。
+
+### tab-number
+
+`python3` が必要です。link するだけで `tab.created` / `tab.closed` イベントを購読し、tab
+作成/削除のたびに自動で番号を振り直します（キーバインド不要）。
+
+- 名前付き tab → `3: calendar-image`
+- 無名 tab(自動生成の数字) → 位置番号のみ `1`, `2`
+
+既存の `N: ` prefix は除去して付け直すので二重化しません。並べ替え(ドラッグ)は
+イベントが無く自動更新されないため、手動更新アクション `tab-number.renumber` を
+キーにバインドしておくとよいです。
+
+```toml
+[[keys.command]]
+key = "prefix+i"
+command = "tab-number.renumber"
+type = "plugin_action"
+```
+
+link 直後は既存 tab が未採番なので、一度各 workspace で発火させる(tab を1つ作る等)か、
+`HERDR_WORKSPACE_ID=<id> python3 tab-number/scripts/renumber.py` を手動実行する。
 
 ## プラグインの追加
 
