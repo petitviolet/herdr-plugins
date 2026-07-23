@@ -1,0 +1,34 @@
+id = "focus-unzoom"
+name = "Focus with Unzoom"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "pane 移動時にズーム(prefix+z)を解除してから移動する。tmux の zoom 中 pane 移動で自動解除される挙動に合わせる。組込みの focus_pane_* を無効化し、action `focus-unzoom.focus-left/right/up/down` をキーにバインドする。"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "focus-left"
+title = "Focus left (unzoom)"
+description = "ズーム解除して左の pane へ移動。"
+contexts = ["pane"]
+command = ["sh", "scripts/focus.sh", "left"]
+
+[[actions]]
+id = "focus-down"
+title = "Focus down (unzoom)"
+description = "ズーム解除して下の pane へ移動。"
+contexts = ["pane"]
+command = ["sh", "scripts/focus.sh", "down"]
+
+[[actions]]
+id = "focus-up"
+title = "Focus up (unzoom)"
+description = "ズーム解除して上の pane へ移動。"
+contexts = ["pane"]
+command = ["sh", "scripts/focus.sh", "up"]
+
+[[actions]]
+id = "focus-right"
+title = "Focus right (unzoom)"
+description = "ズーム解除して右の pane へ移動。"
+contexts = ["pane"]
+command = ["sh", "scripts/focus.sh", "right"]

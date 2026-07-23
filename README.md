@@ -11,6 +11,7 @@
 | [`confirm-close`](./confirm-close) | pane / tab を閉じる前に `y/n` 確認を挟む（tmux の `confirm-before` 相当） |
 | [`equalize-panes`](./equalize-panes) | 現在の tab の pane サイズを均等化（tmux の `select-layout even-vertical` / `even-horizontal` 相当）。要 `python3` |
 | [`swap-pane`](./swap-pane) | focus 中の pane を上下左右の隣と入れ替え（tmux の `swap-pane` 相当） |
+| [`focus-unzoom`](./focus-unzoom) | pane 移動時にズーム(prefix+z)を解除してから移動（tmux の zoom 中移動で自動解除される挙動に合わせる） |
 
 ## 動作要件
 
@@ -125,6 +126,27 @@ type = "plugin_action"
 ```
 
 focus 中の pane を、指定方向の隣の pane と入れ替えます。隣が無い方向では何もしません。
+
+### focus-unzoom
+
+組込みの `focus_pane_*` を無効化し、同じキーをこのプラグインに割り当てます。
+
+```toml
+[keys]
+focus_pane_left = ""
+focus_pane_down = ""
+focus_pane_up = ""
+focus_pane_right = ""
+
+[[keys.command]]
+key = "prefix+ctrl+h"
+command = "focus-unzoom.focus-left"
+type = "plugin_action"
+
+# down/up/right も同様に focus-unzoom.focus-down/up/right を割当
+```
+
+`herdr pane zoom --off`（ズーム中でなければ no-op）でズームを解除してから `herdr pane focus` で移動します。
 
 ## プラグインの追加
 
