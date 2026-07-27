@@ -12,6 +12,7 @@
 | [`equalize-panes`](./equalize-panes) | 現在の tab の pane サイズを均等化（tmux の `select-layout even-vertical` / `even-horizontal` 相当）。要 `python3` |
 | [`swap-pane`](./swap-pane) | focus 中の pane を上下左右の隣と入れ替え（tmux の `swap-pane` 相当） |
 | [`focus-unzoom`](./focus-unzoom) | pane 移動時にズーム(prefix+z)を解除してから移動（tmux の zoom 中移動で自動解除される挙動に合わせる） |
+| [`focus-cycle`](./focus-cycle) | 上下の pane 移動を端でラップ（最上段で up → 最下段、最下段で down → 最上段）。ズーム解除も内包 |
 | [`tab-number`](./tab-number) | tab ラベルに位置番号を前置（tmux の window index 風）。`tab.created`/`tab.closed` イベントで自動更新。要 `python3` |
 
 ## 動作要件
@@ -148,6 +149,31 @@ type = "plugin_action"
 ```
 
 `herdr pane zoom --off`（ズーム中でなければ no-op）でズームを解除してから `herdr pane focus` で移動します。
+
+### focus-cycle
+
+上下移動だけを「端でラップ」させたいとき用。`focus-unzoom` の up/down の代わりに
+このプラグインへ割り当てます（left/right は `focus-unzoom` のままで両立します）。
+
+```toml
+[keys]
+focus_pane_up = ""
+focus_pane_down = ""
+
+[[keys.command]]
+key = "prefix+ctrl+k"
+command = "focus-cycle.up"
+type = "plugin_action"
+
+[[keys.command]]
+key = "prefix+j"
+command = "focus-cycle.down"
+type = "plugin_action"
+```
+
+`herdr pane edges` で現在の pane が上端/下端に接しているかを判定し、端にいる場合は
+反対方向へ端まで `herdr pane focus` を繰り返してラップします。端でなければ通常移動です。
+移動前のズーム解除は `focus-unzoom` と同じく行います。
 
 ### tab-number
 

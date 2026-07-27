@@ -1,0 +1,20 @@
+id = "focus-cycle"
+name = "Focus Up/Down with Cycle"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "上下の pane 移動をラップ(サイクル)させる。最上段で up を押すと最下段へ、最下段で down を押すと最上段へ回る。移動前にズーム(prefix+z)も解除する。組込みの focus_pane_up/down を無効化し、action `focus-cycle.up/down` をキーにバインドする。"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "up"
+title = "Focus up (cycle)"
+description = "ズーム解除して上の pane へ移動。最上段なら最下段へラップする。"
+contexts = ["pane"]
+command = ["sh", "scripts/cycle.sh", "up"]
+
+[[actions]]
+id = "down"
+title = "Focus down (cycle)"
+description = "ズーム解除して下の pane へ移動。最下段なら最上段へラップする。"
+contexts = ["pane"]
+command = ["sh", "scripts/cycle.sh", "down"]
