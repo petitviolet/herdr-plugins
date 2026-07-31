@@ -1,0 +1,22 @@
+id = "pane-search"
+name = "Pane Scrollback Search"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "フォーカス中 pane の scrollback(直近ぶんに制限)を tmux copy-mode 同等の一体型 UI で検索/コピーする。既定 copymode(nvim): 起動直後に検索入力、Enter/Shift+Enter でヒット移動、Space で選択開始→Enter でコピー確定/Esc で取消、q で終了。色は terminal バッファで ANSI 描画。prefix+e(全 scrollback)より軽量で、herdr サーバ側の行数制限(約1000行)内だけ読むため長い session でも速い。代替 HERDR_SEARCH_VIEWER=less/nvim。action `pane-search.search` をキーにバインドする。要 nvim(既定) または less。"
+platforms = ["linux", "macos"]
+
+# キーバインド(type = "plugin_action")から起動。自身は TTY を持たないため、
+# 検索オーバーレイを開き、検索対象の pane id を env 経由で渡すだけ。
+[[actions]]
+id = "search"
+title = "Search scrollback (incremental)"
+description = "scrollback を fzf でインクリメンタル検索し、選択行をコピーする。"
+contexts = ["pane"]
+command = ["sh", "scripts/open-search.sh"]
+
+# 実 pane(TTY あり)。オーバーレイとして fzf を表示し、選択して終了すると自動で閉じる。
+[[panes]]
+id = "picker"
+title = "Search"
+placement = "overlay"
+command = ["sh", "scripts/search.sh"]

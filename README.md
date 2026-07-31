@@ -13,6 +13,7 @@
 | [`swap-pane`](./swap-pane) | focus 中の pane を上下左右の隣と入れ替え（tmux の `swap-pane` 相当） |
 | [`focus-unzoom`](./focus-unzoom) | pane 移動時にズーム(prefix+z)を解除してから移動（tmux の zoom 中移動で自動解除される挙動に合わせる） |
 | [`focus-cycle`](./focus-cycle) | 上下の pane 移動を端でラップ（最上段で up → 最下段、最下段で down → 最上段）。ズーム解除も内包 |
+| [`pane-search`](./pane-search) | pane の直近 scrollback を tmux copy-mode 風の一体型 UI で検索/コピー（検索入力→Enter/Shift+Enter 移動→Space 選択→Enter コピー、色も保持）。`prefix+e` より軽量。要 `nvim`（代替 `HERDR_SEARCH_VIEWER=less`） |
 | [`tab-number`](./tab-number) | tab ラベルに位置番号を前置（tmux の window index 風）。`tab.created`/`tab.closed` イベントで自動更新。要 `python3` |
 
 ## 動作要件
@@ -174,6 +175,32 @@ type = "plugin_action"
 `herdr pane edges` で現在の pane が上端/下端に接しているかを判定し、端にいる場合は
 反対方向へ端まで `herdr pane focus` を繰り返してラップします。端でなければ通常移動です。
 移動前のズーム解除は `focus-unzoom` と同じく行います。
+
+### pane-search
+
+`nvim`（既定）が必要です。`prefix+e`（**全** scrollback をエディタで開く）は長い session だと
+重いので、その軽量な代替。`herdr pane read --source recent`（サーバ側で約1000行に制限）で
+**直近のスクロールバックだけ**を読み、**tmux copy-mode 風の一体型 UI** で検索してそのまま
+コピーします。fzf の行フィルタと違い、**マッチ前後の行も、端末の色も消えません**。
+
+```toml
+[[keys.command]]
+key = "prefix+/"
+command = "pane-search.search"
+type = "plugin_action"
+```
+
+- `prefix+/` で copy モードが開き、**すぐ検索入力**（`/`）になる。単語 + `Enter` で最初のヒットへ。
+- `Enter` = 次のヒット / `Shift+Enter`（または `Tab`）= 前のヒット。`n`/`N` も可。
+- `Space` = その位置からコピー選択開始 → `Enter` = クリップボードへコピーして終了 / `Esc` = 選択取消。
+- `q` = コピーモード終了。色は terminal バッファで ANSI 描画。
+- 代替ビューア（`HERDR_SEARCH_VIEWER`）:
+  - `less` — 色付きページャ（`/` incsearch・`n`/`N`・`?`。コピーは不可）。
+  - `nvim` / `vim` — 通常バッファ（色なし・`-u NONE` 高速・選択 `y` でコピー）。
+- 環境変数:
+  - `HERDR_SEARCH_VIEWER` — `copymode`（既定）/ `less` / `nvim` / 任意コマンド。
+  - `HERDR_SEARCH_LINES` — 読み込む行数（既定 2000。サーバ側上限内に丸められる）。
+  - `HERDR_SEARCH_FORMAT` — 読み込み形式（既定 `ansi`。色不要なら `text`）。
 
 ### tab-number
 
